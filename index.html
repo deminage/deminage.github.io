@@ -698,23 +698,6 @@ reg('memoire',{name:'Mémoire tampon',
    MEMR.map((st,i)=>`<h4>Étape ${i+1}</h4>${UL(st.map((r,j)=>`Écran ${j+1} : appuyez sur ${d(r)}.`))}`).join('')},
   look:'Un écran avec un grand chiffre et quatre boutons numérotés.'});
 
-/* ---------- 6. RADIO (morse) ---------- */
-const MW=['BALISE','CORAIL','PHARE','SIGNAL','RADAR','ESCALE','FOUDRE','LAGUNE','MARAIS','ORAGE','QUARTZ','VORTEX','ZENITH','GIVRE','BRUME','CANON','DELTA','FALAISE','GALET','HAVRE','JETEE','KAYAK','LUEUR','MOUSSON','OCEAN','POLAIRE','RECIF','SONAR','TEMPETE','VIGIE','BOUSSOLE','NAVIRE'];
-const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
-const fq=i=>(3500+5*i);const fqs=v=>`3,${String(v-3000).padStart(3,'0')}`;
-reg('radio',{name:'Radio',
-  ed(R){const perm=shuf(R,[...Array(32).keys()]);const T={};MW.forEach((w,i)=>T[w]=fq(perm[i]+1));return T},
-  gen(R,B,E){const w=pick(R,MW);return {w,f:ri(R,0,40),ans:E.radio[w]+5*B.bat}},
-  view(st){return `<div class="radio"><div class="mlamp" aria-label="Voyant morse"></div><div class="lcd">${fqs(fq(st.f))} MHz</div><div class="rrow"><button class="sq" data-a="l" aria-label="Fréquence plus basse">◀</button><div class="tuner"><i style="left:${st.f/40*100}%"></i></div><button class="sq" data-a="r" aria-label="Fréquence plus haute">▶</button></div><button class="tx" data-a="tx">ÉMETTRE</button></div>`},
-  live(el,st){const L=el.querySelector('.mlamp');let alive=true,t;const sl=ms=>new Promise(r=>{t=setTimeout(r,ms)});const U=230;
-    (async()=>{while(alive){for(const ch of st.w){for(const s of MORSE[ch]){if(!alive)return;L.classList.add('on');await sl(s==='.'?U:U*3);L.classList.remove('on');await sl(U)}await sl(U*2)}await sl(U*7)}})();return ()=>{alive=false;clearTimeout(t)}},
-  act(st,a){if(a==='l'){st.f=Math.max(0,st.f-1);return 'render'}if(a==='r'){st.f=Math.min(40,st.f+1);return 'render'}if(a==='tx')return fq(st.f)===st.ans?'solve':'strike';return null},
-  sol(st){const tgt=(st.ans-3500)/5;const out=[];let f=st.f;while(f<tgt){out.push('r');f++}while(f>tgt){out.push('l');f--}out.push('tx');return out},
-  manual:E=>P(`Un voyant clignote en morse, en boucle, un mot du tableau (une longue pause sépare deux répétitions). Trouvez sa fréquence, <b>ajoutez 0,005 MHz par pile</b> présente sur le boîtier, réglez le cadran sur le résultat et appuyez sur ÉMETTRE.`)+
-   `<div class="cols2"><table class="t sm"><tr><th>Mot</th><th>MHz</th></tr>${MW.slice().sort().map(w=>`<tr><td>${w}</td><td>${fqs(E.radio[w])}</td></tr>`).join('')}</table>
-   <div><h4>Alphabet morse</h4><table class="t sm mono">${Object.entries(MORSE).map(([k,v])=>`<tr><td>${k}</td><td>${v.replace(/\./g,'•').replace(/-/g,'—')}</td></tr>`).join('')}</table><p class="note">Point : bref. Trait : trois fois plus long. Pause courte entre deux lettres.</p></div></div>`,
-  look:'Un voyant qui clignote et un cadran de fréquence.'});
-
 /* ---------- 7. CÂBLES ANNOTÉS ---------- */
 const CB=['blanc','rouge','bleu','rb'];
 const CBL={C:'Couper',N:'Ne pas couper',P:'Couper si au moins 2 piles',S:'Couper si le dernier chiffre du numéro de série est pair',U:'Couper s’il y a un port USB',V:'Couper si le numéro de série contient une voyelle'};
@@ -971,7 +954,6 @@ const HINT={
    return [`Tableau « série ${v?'AVEC':'SANS'} voyelle », ligne de ton nombre d'erreurs actuel.`,`Le numéro de série ${v?'contient':'ne contient pas'} de voyelle et tu as ${s===2?'2 erreurs ou plus':s+' erreur'+(s>1?'s':'')} : prends cette ligne.`,`Pour cette étape, appuie sur : ${rest.join(', ')}.`][t]},
  memoire:(st,x,t)=>{const [k,v]=MEMR[st.stage][st.disp-1];const i=memExp(st);const txt=k==='p'?`le bouton en ${ORD[v]} position`:k==='l'?`le bouton étiqueté ${v}`:k==='P'?`la même position qu'à l'étape ${v+1}`:`la même étiquette qu'à l'étape ${v+1}`;
    return [`Étape ${st.stage+1} du carnet, ligne « Écran ${st.disp} ».`,`La règle dit : ${txt}.`,`Appuie sur le bouton en ${ORD[i]} position, étiqueté ${st.labels[i]}.`][t]},
- radio:(st,x,t)=>[`Note les points et les traits, retrouve le mot dans le tableau, puis ajoute 0,005 MHz par pile.`,`Le mot transmis est ${st.w}. Il y a ${x.B.bat} pile${x.B.bat>1?'s':''}.`,`Règle le cadran sur ${fqs(st.ans)} MHz et émets.`][t],
  cables:(st,x,t)=>[`Chaque câble se lit à part dans la grille : couleur (ligne), diode et étoile (colonne).`,`Pour les lettres conditionnelles : au moins 2 piles ${yes(x.B.bat>=2)}, dernier chiffre pair ${yes(x.B.even)}, port USB ${yes(x.B.port('USB'))}, voyelle dans la série ${yes(x.B.vowel)}.`,`Coupe ${st.need.filter(i=>!st.cut.includes(i)).map(i=>'le câble n°'+(i+1)).join(', ')} (en comptant de gauche à droite).`][t],
  labyrinthe:(st,x,t)=>{const path=MOD.labyrinthe.sol(st,x).map(a=>DIRW[a.slice(2)]);return [`Trouve dans le carnet le labyrinthe dont les deux cercles verts sont aux mêmes cases.`,`C'est le labyrinthe n°${st.i+1} (en lisant de gauche à droite, ligne par ligne).`,`Chemin : ${path.join(', ')}.`][t]},
  cryptex:(st,x,t)=>{const cand=CW.filter(o=>st.cols[0].includes(o[0]));return [`Lis les six lettres de la première bague et élimine les mots qui ne commencent par aucune d'elles.`,`Mots encore possibles d'après la première bague : ${cand.join(', ')}.`,`Le mot est ${st.w}.`][t]},
@@ -1294,17 +1276,17 @@ const MISSIONS={
 const MORDER=Object.values(ACTS).flatMap(a=>a.m);
 /* ---------- génération aléatoire (cahier des charges § 5.4) ---------- */
 const WORDS=['MANUELFALSIFIE','CARNETFALSIFIE','LEMANUELAMENTI','LECARNETAMENTI','MANUELTRAFIQUE','CARNETTRAFIQUE','REGLESTRUQUEES','REGLESFAUSSEES','LEMANUELFAUSSE','LECARNETFAUSSE','CONSIGNEFAUSSE','LEMANUELTEMENT','LECARNETTEMENT'];
-const T1=['fils','poussoir','glyphes','code','resistances','radar','memoire'],T2=['labyrinthe','cables','disjoncteurs','chiffre','calque','balises','homophones'],T3=['faisceau','cryptex','radio','coffre'];
+const T1=['fils','poussoir','glyphes','code','resistances','radar','memoire'],T2=['labyrinthe','cables','disjoncteurs','chiffre','calque','balises','homophones'],T3=['faisceau','cryptex','coffre'];
 const LINKT=['radar','code','coffre'];
 const tierOf=id=>T1.includes(id)?1:T2.includes(id)?2:3;
 const TPREF={1:{1:6,2:1,3:0},2:{1:1,2:4,3:1.5},3:{1:1,2:1,3:5}};
-const LOCAL={'Orléans':{radar:3,code:2},'Toulon':{radio:3,balises:3},'Paris':{cryptex:3,code:2},'Bordeaux':{coffre:3},'Alpes':{labyrinthe:3},'Pyrénées':{faisceau:3},'Corse':{ventilation:4}};
+const LOCAL={'Orléans':{radar:3,code:2},'Toulon':{balises:3,cables:2},'Paris':{cryptex:3,code:2},'Bordeaux':{coffre:3},'Alpes':{labyrinthe:3},'Pyrénées':{faisceau:3},'Corse':{ventilation:4}};
 const NCOUNT={1:[3,3,4,4],2:[4,4,5,5,5,6],3:[5,6,6,7]},NNEEDY={1:[0,0,1,1],2:[1,1,1,1,1,2],3:[1,2,2,2]},TPM={1:100,2:90,3:80};
 const CLVL={recrue:{l:'Recrue',d:-1,k:'R'},sapeur:{l:'Sapeur',d:0,k:'S'},artificier:{l:'Artificier',d:1,k:'A'}};
 const SEEDC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function wpick(R,items,wf){const w=items.map(wf);const t=w.reduce((a,b)=>a+b,0);let x=R()*t;for(let i=0;i<items.length;i++){x-=w[i];if(x<0)return items[i]}return items[items.length-1]}
 function planFor(seed,lvl){const R=rng(hsh('plan|'+seed)),d=(CLVL[lvl]||CLVL.sapeur).d;
-  const base=shuf(R,T1).slice(0,4);let prev=[];let cand=[...T1,...T2,...T3].filter(x=>!base.includes(x));const seen=base.slice();const P={word:pick(R,WORDS),ed:1+hsh('ed|'+seed)%9,base,m:{}};
+  const base=shuf(R,T1).slice(0,3);let prev=[];let cand=[...T1,...T2,...T3].filter(x=>!base.includes(x));const seen=base.slice();const P={word:pick(R,WORDS),ed:1+hsh('ed|'+seed)%9,base,m:{}};
   MORDER.forEach((id,k)=>{const M=MISSIONS[id],A=ACTS[M.act],j=A.m.indexOf(id),loc=LOCAL[M.reg]||{};
     const feat=wpick(R,cand,x=>(k===0&&tierOf(x)>1?0:TPREF[M.act][tierOf(x)])*(loc[x]||1));cand=cand.filter(x=>x!==feat);
     const n=Math.max(3,Math.min(8,(NCOUNT[M.act][j]||5)+d));const pool=seen.slice(),others=[];
@@ -1349,7 +1331,7 @@ function campHome(){
    <h3 class="acth">Réglages de la campagne</h3><div class="panel reset">
     <div class="rrow2"><div><b>Code de partie : <span class="code" id="cCode">${campCode()}</span></b><small>L’histoire est la même pour tout le monde, les bombes non. Donnez ce code à quelqu’un : il aura exactement les mêmes bombes que vous et pourra comparer ses étoiles.</small></div></div>
     <div class="rrow2 col"><div><b>Jouer un autre code</b><small>Repart de zéro avec les bombes de ce code (votre personnage est gardé).</small></div><div class="crow2"><input id="cIn" class="codein" placeholder="ex. S-7KQ2MX" maxlength="14" autocomplete="off" aria-label="Code de partie"><button class="btn" id="cPlay">Jouer ce code</button></div></div>
-    <div class="rrow2"><div><b>Erreurs en mode Zen</b><small>Changeable à tout moment. Vos vies actuelles sont gardées si vous revenez aux 3 vies.</small><div class="seg sm err3" style="margin-top:6px">${['vies','mission','filet'].filter(k=>!(window.SD_WEB&&k==='mission')).map(k=>`<button class="${CAMP.err===k?'on':''}" data-ce="${k}">${ERRC[k].t}</button>`).join('')}</div></div></div>
+    <div class="rrow2"><div><b>Erreurs en mode Zen</b><small>Changeable à tout moment. Vos vies actuelles sont gardées si vous revenez aux 3 vies.</small><div class="seg sm err3" style="margin-top:6px">${['vies','mission','filet'].map(k=>`<button class="${CAMP.err===k?'on':''}" data-ce="${k}">${ERRC[k].t}</button>`).join('')}</div></div></div>
     <div class="rrow2"><div><b>Difficulté des bombes</b><small>Nombre de modules et de parasites des prochaines missions. Le code de partie change avec.</small><div class="seg sm" style="margin-top:6px">${Object.entries(CLVL).map(([k,v])=>`<button class="${CAMP.lvl===k?'on':''}" data-cl="${k}">${v.l}</button>`).join('')}</div></div></div>
     <div class="rrow2"><div><b>Réinitialiser la progression</b><small>Vous gardez votre personnage (${esc(CAMP.prenom)}, ${METIER[CAMP.metier][CAMP.g].toLowerCase()}). Missions, étoiles, lettres et vies repartent à zéro, avec de nouvelles bombes.</small></div><button class="btn" id="cRz">Réinitialiser</button></div>
     <div class="rrow2"><div><b>Nouvelle campagne</b><small>Tout est effacé, y compris le personnage. Vous choisirez un nouveau métier.</small></div><button class="btn" id="cReset">Tout effacer</button></div><p class="fb" id="cMsg" role="status"></p></div></section>`;
@@ -1372,7 +1354,7 @@ function campNew(){
     <p class="field-h">Genre</p><div class="seg sm"><button class="${s.g==='f'?'on':''}" data-g="f">Femme</button><button class="${s.g==='m'?'on':''}" data-g="m">Homme</button></div>
     <p class="field-h">Métier</p><div class="metiers">${Object.entries(METIER).map(([k,v])=>`<button class="${s.metier===k?'on':''}" data-mt="${k}"><b>${v[s.g]}</b><small>${v.unit}</small><small class="adv">${v.adv}</small></button>`).join('')}</div>
     <p class="note">${METIER[s.metier].alexis} Ancien marin-pompier de Marseille, il sera ta voix à la radio. Compétence active : ${SKILL[s.metier].n}.</p>
-    <p class="field-h">En mode Zen, les erreurs comptent…</p><div class="seg sm err3">${['vies','mission','filet'].filter(k=>!(window.SD_WEB&&k==='mission')).map(k=>`<button class="${s.err===k?'on':''}" data-er="${k}">${ERRC[k].t}<small>${ERRC[k].d}</small></button>`).join('')}</div>
+    <p class="field-h">En mode Zen, les erreurs comptent…</p><div class="seg sm err3">${['vies','mission','filet'].map(k=>`<button class="${s.err===k?'on':''}" data-er="${k}">${ERRC[k].t}<small>${ERRC[k].d}</small></button>`).join('')}</div>
     <p class="field-h">Difficulté des bombes</p><div class="seg sm">${Object.entries(CLVL).map(([k,v])=>`<button class="${s.lvl===k?'on':''}" data-cl="${k}">${v.l}</button>`).join('')}</div>
     <div class="field" style="margin-top:12px"><label for="cC">Code de partie (facultatif)</label><input id="cC" maxlength="14" value="${esc(s.code)}" placeholder="Laissez vide pour des bombes au hasard" autocomplete="off"></div>
     <p class="fb" id="cE"></p><div class="btns"><button class="btn main" id="cOk">Prendre son poste</button><button class="btn" id="cBk">Retour</button></div></div></section>`;
