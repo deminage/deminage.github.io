@@ -371,6 +371,54 @@ h1,h2,h3{font-family:var(--f-st);font-weight:900;letter-spacing:.02em;text-trans
 .rrow2 .seg{display:grid;grid-template-columns:repeat(3,1fr)}
 
 
+/* Horloge */
+.hor-m{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hface{width:150px;height:180px}
+.hrim{fill:#3a2b17;stroke:#140e06;stroke-width:2}.hdial{fill:#efe6cc;stroke:#8d7a52;stroke-width:1}
+.htk{stroke:#6b5c3d;stroke-width:.7}.htk5{stroke:#2a2217;stroke-width:1.6}
+.hnum{font-family:Georgia,"Times New Roman",serif;font-size:8.5px;font-weight:700;fill:#2a2217;text-anchor:middle}
+.hwin{fill:#1d1812;stroke:#8d7a52;stroke-width:.8}.hplate{fill:#b08d3c;stroke:#3a2b17;stroke-width:1}.hsym{fill:#e9cf7a}
+.hhand{stroke:#1b140b;stroke-width:4;stroke-linecap:round}.mhand{stroke:#1b140b;stroke-width:2.4;stroke-linecap:round}.hpin{fill:#b08d3c;stroke:#1b140b}
+.hctl{display:grid;grid-template-columns:auto auto auto;gap:5px 8px;align-items:center;font-family:var(--f-mo);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.hor-m .tx{font-size:17px;padding:8px 12px}
+.hsy{width:20px;height:20px;fill:currentColor;vertical-align:-5px}.hsy.man{fill:var(--pen);margin-right:4px}
+/* Pavillons */
+.pav{display:grid;grid-template-columns:auto auto;gap:6px 16px;align-items:center;justify-items:center}
+.mast{position:relative;display:flex;flex-direction:column;gap:6px;padding:4px 0 4px 10px;grid-row:span 2}
+.mast .pole{position:absolute;left:3px;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:linear-gradient(90deg,#9aa096,#5d6159)}
+.flg{width:66px;height:44px;display:block}
+.flg.up{width:78px;height:52px;box-shadow:0 2px 4px #00000066}
+.drisse{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+.flb{padding:4px;background:#121512;border:1px solid #0b0d0b;border-radius:3px;box-shadow:0 2px 0 #090b09;line-height:0}
+.flb:active{transform:translateY(2px);box-shadow:none}
+.pvh{grid-column:2;grid-row:1;font-family:var(--f-mo);font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;align-self:end}
+.pav .drisse{grid-column:2;grid-row:2}
+.flt{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-width:620px}
+.flt>div{display:grid;justify-items:center;gap:2px;border:1px solid var(--rule);background:#fffdf4;padding:6px 4px}
+.flt .flg{width:60px;height:40px}.flt b{font-family:var(--f-st);font-size:20px;color:var(--pen)}.flt small{font-family:var(--f-mo);font-size:12px;color:var(--redpen)}
+/* Vannes */
+.van{display:flex;flex-direction:column;align-items:center;gap:10px}
+.vrow{display:flex;gap:8px}
+.vg{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vg small{font-family:var(--f-mo);font-size:11px;color:var(--dim)}
+.mano{width:80px;height:80px}
+.mrim{fill:#2b2f2a;stroke:#0b0d0b;stroke-width:2}.mdial{fill:#f1eee2}
+.mtk{stroke:#2a2a24;stroke-width:1.2}.mnum{font-family:var(--f-mo);font-size:6.5px;font-weight:600;fill:#2a2a24;text-anchor:middle}
+.mneedle{stroke:#c0281c;stroke-width:2;stroke-linecap:round;transition:transform .2s}.mpin{fill:#2a2a24}
+.valve{width:48px;height:48px;border-radius:50%;border:4px solid #5a1611;background:radial-gradient(circle,#b53a2b 0 30%,#7a2016 31% 100%);box-shadow:0 3px 0 #090b09;display:grid;place-items:center;padding:0}
+.valve b{font-family:var(--f-st);font-size:18px;color:#ffe9e4}
+.valve:active{transform:rotate(40deg) translateY(1px);box-shadow:none}
+/* Fioles */
+.fio{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ballon{width:96px;height:102px}
+.bglass{fill:#cfe6ef22}.bedge{fill:none;stroke:#cfe3ea;stroke-width:1.6}.bliq{opacity:.92}
+.tubes{display:flex;gap:12px}
+.tube{width:34px;height:96px;padding:3px;border:2px solid #cfe3ea;border-top-width:0;border-radius:0 0 16px 16px;background:#cfe6ef14;display:flex;align-items:flex-end;position:relative}
+.tube::before{content:"";position:absolute;left:-6px;right:-6px;top:-2px;height:4px;background:#cfe3ea;border-radius:2px}
+.tube .tl2{display:block;width:100%;height:72%;border-radius:0 0 13px 13px;background:var(--c);transition:height .35s}
+.tube.empty .tl2{height:0}
+.tube:active{transform:rotate(-12deg)}
+.mod.mini .hctl,.mod.mini .drisse,.mod.mini .pvh{display:none}
 /* ===== multijoueur ===== */
 .seg.err3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.rrow2 .seg.err3 button{font-size:12.5px}
 input,select,textarea{box-sizing:border-box;max-width:100%}.camp>.panel+.panel,.camp>.panel+.btns{margin-top:12px}
@@ -846,6 +894,121 @@ reg('coffre',{name:'Coffre',
    OL([`<b>Premier nombre</b> : somme des chiffres du numéro de série + nombre de piles, puis gardez le reste de la division par 20. Amenez le cadran sur ce nombre en tournant <b>vers la droite</b> (le dernier cran doit être ⟳), puis CLIC.`,`<b>Second nombre</b> : nombre de lettres du numéro de série × (nombre de ports + 1), plus le nombre de modules déjà désamorcés <b>au moment du clic</b>, puis gardez le reste de la division par 20. Amenez le cadran dessus en tournant <b>vers la gauche</b> (dernier cran ⟲), puis CLIC.`])+P(`Une erreur remet le coffre au premier nombre. Les ports se comptent un par un, pas les plaques.`),
   look:'Un cadran gradué de 0 à 19 avec un bouton CLIC.'});
 
+/* ================== NOUVEAUX MODULES : Horloge et Pavillons (campagne), Vannes et Fioles (parties libres) ================== */
+/* ---------- HORLOGE (campagne uniquement, signature de l'Horloger à l'acte 3) ---------- */
+const HSYM=['lune','soleil','étoile','cloche','couronne','goutte'];
+const HSVG={
+ lune:'<path d="M4,-6.6A7.6,7.6 0 1,0 4,6.6A8.6,8.6 0 0,1 4,-6.6Z"/>',
+ soleil:'<circle r="3.6"/>'+[0,1,2,3,4,5,6,7].map(i=>`<rect x="-.9" y="-8.2" width="1.8" height="3" transform="rotate(${i*45})"/>`).join(''),
+ 'étoile':'<polygon points="0,-8 2.2,-2.6 7.6,-2.5 3.4,1.1 4.9,6.6 0,3.4 -4.9,6.6 -3.4,1.1 -7.6,-2.5 -2.2,-2.6"/>',
+ cloche:'<path d="M-6,4.5C-5,3 -4.6,1 -4.6,-1.5C-4.6,-4.8 -2.6,-6.6 0,-6.6C2.6,-6.6 4.6,-4.8 4.6,-1.5C4.6,1 5,3 6,4.5Z"/><circle cy="6.3" r="1.6"/><rect x="-.8" y="-8.2" width="1.6" height="2"/>',
+ couronne:'<polygon points="-7,5 -7,-4 -3.5,0 0,-6.5 3.5,0 7,-4 7,5"/>',
+ goutte:'<path d="M0,-8C2.5,-3.5 5.2,-.5 5.2,2.6A5.2,5.2 0 1,1 -5.2,2.6C-5.2,-.5 -2.5,-3.5 0,-8Z"/>'};
+const symSvg=(s,cls)=>`<svg class="${cls||'hsy'}" viewBox="-10 -10 20 20" aria-label="${s}">${HSVG[s]}</svg>`;
+const ROM=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+const hhmm=t=>{t=((t%720)+720)%720;const h=Math.floor(t/60),m=t%60;return `${h===0?12:h} h ${pad(m)}`};
+const durTxt=d=>{const a=Math.abs(d),h=Math.floor(a/60),m=a%60;return (h?h+' h':'')+(h&&m?' ':'')+(m?(h?pad(m):m+' min'):'')};
+function horTarget(st,B,E){return ((st.h0*60+st.m0*5+E.horloge[st.s]+10*B.bat)%720+720)%720}
+const horRing=t=>t%30===0;
+reg('horloge',{name:'Horloge',camp:true,
+  ed(R){const T={};HSYM.forEach(s=>{const v=ri(R,3,71)*5;T[s]=R()<.5?v:-v});return T},
+  gen(R){const h=ri(R,0,11),m=ri(R,0,11);return {h0:h,m0:m,h,m,s:pick(R,HSYM)}},
+  view(st){const ha=(st.h+st.m/12)*30,ma=st.m*30;
+    return `<div class="hor-m"><svg class="hface" viewBox="-60 -60 120 144" role="img" aria-label="Horloge à aiguilles"><circle r="57" class="hrim"/><circle r="51" class="hdial"/>
+     ${[...Array(60).keys()].map(i=>`<line y1="-49" y2="${i%5?-46:-43}" transform="rotate(${i*6})" class="${i%5?'htk':'htk5'}"/>`).join('')}
+     ${ROM.map((r,i)=>{const a=i*Math.PI/6;return `<text x="${(36*Math.sin(a)).toFixed(1)}" y="${(-36*Math.cos(a)+3.2).toFixed(1)}" class="hnum">${r}</text>`}).join('')}
+     <line y1="6" y2="-26" transform="rotate(${ha})" class="hhand"/><line y1="8" y2="-42" transform="rotate(${ma})" class="mhand"/><circle r="3.2" class="hpin"/><rect x="-15" y="62" width="30" height="21" rx="3" class="hplate"/><rect x="-10" y="64.5" width="20" height="16" rx="2" class="hwin"/><g transform="translate(0,72.5) scale(.7)" class="hsym">${HSVG[st.s]}</g></svg>
+     <div class="hctl"><span>Heures</span><button class="sq sm" data-a="h-" aria-label="Reculer l’aiguille des heures">◀</button><button class="sq sm" data-a="h+" aria-label="Avancer l’aiguille des heures">▶</button>
+     <span>Minutes</span><button class="sq sm" data-a="m-" aria-label="Reculer l’aiguille des minutes">◀</button><button class="sq sm" data-a="m+" aria-label="Avancer l’aiguille des minutes">▶</button></div>
+     <div class="crow"><button class="tx" data-a="wind">REMONTER</button><button class="tx" data-a="ring">SONNER</button></div></div>`},
+  act(st,a,x){if(a==='h+'){st.h=(st.h+1)%12;return 'render'}if(a==='h-'){st.h=(st.h+11)%12;return 'render'}if(a==='m+'){st.m=(st.m+1)%12;return 'render'}if(a==='m-'){st.m=(st.m+11)%12;return 'render'}
+    if(a==='wind'||a==='ring'){const t=horTarget(st,x.B,x.E);const ok=st.h*60+st.m*5===t&&(a==='ring')===horRing(t);if(ok)return 'solve';st.h=st.h0;st.m=st.m0;return 'strike'}return null},
+  sol(st,x){const t=horTarget(st,x.B,x.E),th=Math.floor(t/60),tm=(t%60)/5;const out=[];let h=st.h,m=st.m;while(h!==th){out.push('h+');h=(h+1)%12}while(m!==tm){out.push('m+');m=(m+1)%12}out.push(horRing(t)?'ring':'wind');return out},
+  manual:E=>P(`Une vieille horloge à aiguilles, gravée de chiffres romains. Juste sous l’horloge, une petite lucarne montre un symbole. Deux paires de flèches font tourner l’aiguille des heures (courte) et celle des minutes (longue, par crans de 5 minutes). Les deux aiguilles se règlent séparément.`,`<b>Notez l’heure affichée avant de toucher aux aiguilles.</b> Une erreur remet l’horloge à cette heure-là.`)+
+   OL([`Lisez l’heure de départ sur le cadran.`,`Appliquez le décalage du symbole de la lucarne (tableau ci-dessous).`,`Avancez encore de 10 minutes par pile présente sur le boîtier.`,`L’horloge compte sur 12 heures : après XII, on repart à I. Réglez les deux aiguilles sur l’heure obtenue.`,`Si cette heure tombe pile sur une heure ou une demie (minutes 00 ou 30), appuyez sur SONNER. Sinon, appuyez sur REMONTER.`])+
+   `<table class="t"><tr><th>Lucarne</th><th>Décalage</th></tr>${HSYM.map(s=>`<tr><td>${symSvg(s,'hsy man')} ${s}</td><td>${E.horloge[s]>0?'avancez':'reculez'} de ${durTxt(E.horloge[s])}</td></tr>`).join('')}</table>`+
+   P(`Exemple : cadran sur 4 h 50, lucarne « reculez de 1 h 15 », 2 piles → 3 h 35, puis 3 h 55 → REMONTER.`),
+  look:'Une horloge à aiguilles en chiffres romains, avec un symbole dans une lucarne juste en dessous.'});
+
+/* ---------- PAVILLONS (campagne uniquement, introduits à Toulon) ---------- */
+const FC_={R:'#d6362b',B:'#1f4fa8',Y:'#f2c419',W:'#f4f2ea',K:'#1c1c1c'};
+const FR=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${FC_[c]}"/>`;
+const FLAG={
+ C:{d:'cinq bandes horizontales : bleu, blanc, rouge, blanc, bleu',s:[0,1,2,3,4].map(i=>FR(0,i*4,30,4,'BWRWB'[i])).join('')},
+ D:{d:'trois bandes horizontales : jaune, bleu large, jaune',s:FR(0,0,30,20,'Y')+FR(0,5,30,10,'B')},
+ E:{d:'bleu en haut, rouge en bas',s:FR(0,0,30,10,'B')+FR(0,10,30,10,'R')},
+ F:{d:'blanc avec un losange rouge',s:FR(0,0,30,20,'W')+`<polygon points="15,1.5 28,10 15,18.5 2,10" fill="${FC_.R}"/>`},
+ G:{d:'six bandes verticales jaunes et bleues',s:[0,1,2,3,4,5].map(i=>FR(i*5,0,5,20,i%2?'B':'Y')).join('')},
+ H:{d:'blanc à gauche, rouge à droite',s:FR(0,0,15,20,'W')+FR(15,0,15,20,'R')},
+ I:{d:'jaune avec un rond noir',s:FR(0,0,30,20,'Y')+`<circle cx="15" cy="10" r="5.5" fill="${FC_.K}"/>`},
+ J:{d:'bleu, blanc, bleu en bandes horizontales',s:FR(0,0,30,20,'B')+FR(0,6.67,30,6.67,'W')},
+ K:{d:'jaune à gauche, bleu à droite',s:FR(0,0,15,20,'Y')+FR(15,0,15,20,'B')},
+ L:{d:'quatre carreaux : jaune et noir',s:FR(0,0,15,10,'Y')+FR(15,0,15,10,'K')+FR(0,10,15,10,'K')+FR(15,10,15,10,'Y')},
+ M:{d:'bleu avec une croix blanche en X',s:FR(0,0,30,20,'B')+`<path d="M0,0L30,20M30,0L0,20" stroke="${FC_.W}" stroke-width="4"/>`},
+ N:{d:'damier bleu et blanc',s:[...Array(16).keys()].map(i=>FR((i%4)*7.5,(i>>2)*5,7.5,5,((i%4)+(i>>2))%2?'W':'B')).join('')},
+ P:{d:'bleu avec un carré blanc au centre',s:FR(0,0,30,20,'B')+FR(10,6.5,10,7,'W')},
+ R:{d:'rouge avec une croix jaune droite',s:FR(0,0,30,20,'R')+FR(12.5,0,5,20,'Y')+FR(0,7.5,30,5,'Y')},
+ S:{d:'blanc avec un carré bleu au centre',s:FR(0,0,30,20,'W')+FR(10,6.5,10,7,'B')},
+ T:{d:'trois bandes verticales : rouge, blanc, bleu',s:FR(0,0,10,20,'R')+FR(10,0,10,20,'W')+FR(20,0,10,20,'B')},
+ U:{d:'quatre carreaux : rouge et blanc',s:FR(0,0,15,10,'R')+FR(15,0,15,10,'W')+FR(0,10,15,10,'W')+FR(15,10,15,10,'R')},
+ V:{d:'blanc avec une croix rouge en X',s:FR(0,0,30,20,'W')+`<path d="M0,0L30,20M30,0L0,20" stroke="${FC_.R}" stroke-width="4"/>`},
+ X:{d:'blanc avec une croix bleue droite',s:FR(0,0,30,20,'W')+FR(12.5,0,5,20,'B')+FR(0,7.5,30,5,'B')},
+ Z:{d:'quatre triangles : noir en haut, jaune à gauche, rouge en bas, bleu à droite',s:`<polygon points="0,0 30,0 15,10" fill="${FC_.K}"/><polygon points="0,0 15,10 0,20" fill="${FC_.Y}"/><polygon points="0,20 15,10 30,20" fill="${FC_.R}"/><polygon points="30,0 30,20 15,10" fill="${FC_.B}"/>`}};
+const FL=Object.keys(FLAG);
+const flagSvg=(l,cls)=>`<svg class="${cls||'flg'}" viewBox="0 0 30 20" aria-label="Pavillon ${FLAG[l].d}">${FLAG[l].s}<rect width="30" height="20" fill="none" stroke="#00000055" stroke-width=".6"/></svg>`;
+function pavRef(st,B){if(st.f[0]===st.f[1]||st.f[0]===st.f[2])return {dup:st.f[0]};if(st.f[1]===st.f[2])return {dup:st.f[1]};return {i:B.vowel?0:B.bat>=2?1:2}}
+function pavAns(st,B,E){const r=pavRef(st,B);return r.dup||E.pavillons[st.f[r.i]]}
+reg('pavillons',{name:'Pavillons',camp:true,
+  ed(R){for(;;){const p=shuf(R,FL);if(p.every((l,i)=>l!==FL[i])){const T={};FL.forEach((l,i)=>T[l]=p[i]);return T}}},
+  gen(R,B,E){let f=shuf(R,FL).slice(0,3);if(R()<.18){const i=ri(R,0,2),j=(i+ri(R,1,2))%3;f[j]=f[i]}
+    const st={f};const ans=pavAns(st,B,E);st.opts=shuf(R,[ans,...shuf(R,FL.filter(l=>l!==ans)).slice(0,3)]);return st},
+  view(st){return `<div class="pav"><div class="mast"><i class="pole"></i>${st.f.map(l=>flagSvg(l,'flg up')).join('')}</div><div class="drisse">${st.opts.map((l,i)=>`<button class="flb" data-a="h:${i}" aria-label="Hisser le pavillon ${FLAG[l].d}">${flagSvg(l)}</button>`).join('')}</div><small class="pvh">Hisser :</small></div>`},
+  act(st,a,x){const l=st.opts[+a.slice(2)];return l===pavAns(st,x.B,x.E)?'solve':'strike'},
+  sol(st,x){return ['h:'+st.opts.indexOf(pavAns(st,x.B,x.E))]},
+  manual:E=>P(`Trois pavillons de signalisation flottent le long d’un mât, et quatre autres attendent en bas, prêts à être hissés. Il faut en hisser un seul. Le démineur décrit les pavillons, l’expert les retrouve dans le tableau.`)+
+   OL([`Si deux des pavillons du mât sont identiques, hissez ce même pavillon.`,`Sinon, choisissez le pavillon de référence sur le mât : celui du <b>haut</b> si le numéro de série contient une voyelle, sinon celui du <b>milieu</b> s’il y a au moins 2 piles, sinon celui du <b>bas</b>.`,`Cherchez ce pavillon dans le tableau et lisez sa lettre de réponse. Hissez le pavillon qui porte cette lettre.`])+
+   `<div class="flt">${FL.map(l=>`<div>${flagSvg(l)}<b>${l}</b><small>réponse ${E.pavillons[l]}</small></div>`).join('')}</div>`,
+  look:'Un mât avec trois pavillons colorés, et quatre pavillons à hisser en dessous.'});
+
+/* ---------- VANNES (parties libres et multijoueur) ---------- */
+const vanTargets=B=>[B.bat%8,B.nports%8,B.last%8];
+const VL='ABC';
+function vanFx(i,E){const {p,s}=E.vannes;const fx=[0,0,0];fx[i]=1;if(i===p[0])fx[p[1]]+=s[0];if(i===p[1])fx[p[2]]+=s[1];return fx}
+function vanSol(st,B,E){const {p,s}=E.vannes,t=vanTargets(B),k=[0,0,0],m8=v=>((v%8)+8)%8;
+  k[p[0]]=m8(t[p[0]]-st.v[p[0]]);k[p[1]]=m8(t[p[1]]-st.v[p[1]]-s[0]*k[p[0]]);k[p[2]]=m8(t[p[2]]-st.v[p[2]]-s[1]*k[p[1]]);return k}
+reg('vannes',{name:'Vannes',free:true,
+  ed(R){return {p:shuf(R,[0,1,2]),s:[R()<.5?1:-1,R()<.5?1:-1]}},
+  gen(R,B){const t=vanTargets(B);let v;do{v=[ri(R,0,7),ri(R,0,7),ri(R,0,7)]}while(v.filter((x,i)=>x===t[i]).length>1);return {v}},
+  view(st){return `<div class="van"><div class="vrow">${st.v.map((x,i)=>`<div class="vg"><svg viewBox="-30 -30 60 60" class="mano" role="img" aria-label="Manomètre ${i+1} sur ${x}"><circle r="28" class="mrim"/><circle r="24" class="mdial"/>${[...Array(8).keys()].map(k=>{const a=k*Math.PI/4;return `<line x1="${(18*Math.sin(a)).toFixed(1)}" y1="${(-18*Math.cos(a)).toFixed(1)}" x2="${(22*Math.sin(a)).toFixed(1)}" y2="${(-22*Math.cos(a)).toFixed(1)}" class="mtk"/><text x="${(12.5*Math.sin(a)).toFixed(1)}" y="${(-12.5*Math.cos(a)+2.6).toFixed(1)}" class="mnum">${k}</text>`}).join('')}<line y1="3" y2="-21" transform="rotate(${x*45})" class="mneedle"/><circle r="2.6" class="mpin"/></svg><small>${i+1}</small><button class="valve" data-a="v:${i}" aria-label="Tourner la vanne ${VL[i]}"><b>${VL[i]}</b></button></div>`).join('')}</div><button class="tx" data-a="purge">PURGER</button></div>`},
+  act(st,a,x){if(a==='purge'){const t=vanTargets(x.B);return st.v.every((v,i)=>v===t[i])?'solve':'strike'}const i=+a.slice(2);const fx=vanFx(i,x.E);st.v=st.v.map((v,j)=>(v+fx[j]+8)%8);return 'render'},
+  sol(st,x){const k=vanSol(st,x.B,x.E);const out=[];k.forEach((n,i)=>{for(let j=0;j<n;j++)out.push('v:'+i)});out.push('purge');return out},
+  manual:E=>{const {p,s}=E.vannes;const eff=i=>{const fx=vanFx(i,E);const o=[0,1,2].filter(j=>j!==i&&fx[j]);return `Vanne ${VL[i]} : le manomètre ${i+1} avance d’un cran`+(o.length?`, et le manomètre ${o[0]+1} <b>${fx[o[0]]>0?'avance':'recule'}</b> d’un cran.`:`. Elle ne touche à rien d’autre.`)};
+   return P(`Trois manomètres gradués de 0 à 7, numérotés 1 à 3 de gauche à droite, et sous chacun une vanne (A, B, C). Chaque tour de vanne fait bouger une ou deux aiguilles. Après 7 vient 0, et avant 0 vient 7. Amenez chaque aiguille sur sa valeur cible, puis appuyez sur PURGER. Une purge ratée compte comme une erreur, mais les aiguilles restent où elles sont.`)+
+   `<table class="t"><tr><th>Manomètre</th><th>Valeur cible</th></tr><tr><td>1</td><td>nombre de piles (au-delà de 7, retirez 8)</td></tr><tr><td>2</td><td>nombre de ports (au-delà de 7, retirez 8)</td></tr><tr><td>3</td><td>dernier chiffre du numéro de série (8 → 0, 9 → 1)</td></tr></table>`+
+   `<h4>Ce que fait chaque vanne</h4>${UL([0,1,2].map(eff))}`+P(`Conseil : réglez d’abord le manomètre qu’une seule vanne fait bouger, puis remontez la chaîne.`)},
+  look:'Trois manomètres à aiguille, chacun avec une vanne en dessous.'});
+
+/* ---------- FIOLES (parties libres et multijoueur) ---------- */
+const FIO=['rouge','bleu','jaune','blanc'];
+const MIXN={'bleu+rouge':'violet','jaune+rouge':'orange','bleu+jaune':'vert','blanc+rouge':'rose','blanc+bleu':'ciel','blanc+jaune':'crème'};
+const MIXC={vide:'transparent',rouge:'#d6362b',bleu:'#2f6fd6',jaune:'#e8c22a',blanc:'#f4f2ea',violet:'#7b4bc4',orange:'#e57a1f',vert:'#2f9e4f',rose:'#f29bb8',ciel:'#9cc9f2','crème':'#ecd58c',marron:'#7a4a24'};
+const FROWS=['vide','rouge','bleu','jaune','blanc','violet','orange','vert','rose','ciel','crème'];
+const mixOf=p=>p.length===0?'vide':p.length===1?p[0]:p.length===2?MIXN[p.slice().sort().join('+')]:'marron';
+function fioNext(st,B,E){const row=E.fioles[mixOf(st.p)]||FIO;const L=B.lit>0?row.slice().reverse():row;return L.find(c=>!st.p.includes(c))}
+const swc=c=>`<i class="sw" style="--c:${MIXC[c]}"></i>${c}`;
+reg('fioles',{name:'Fioles',free:true,
+  ed(R){const T={};FROWS.forEach(k=>T[k]=shuf(R,FIO));return T},
+  gen(R){return {t:shuf(R,FIO),p:[]}},
+  view(st){const mix=mixOf(st.p);return `<div class="fio"><svg viewBox="0 0 60 64" class="ballon" role="img" aria-label="Ballon ${mix==='vide'?'vide':'rempli'}"><path d="M24,4h12v16a22,22 0 1,1 -12,0z" class="bglass"/>${mix==='vide'?'':`<path d="M9.6,40a20.4,20.4 0 0,0 40.8,0z" fill="${MIXC[mix]}" class="bliq"/>`}<path d="M24,4h12v16a22,22 0 1,1 -12,0z" class="bedge"/></svg>
+    <div class="tubes">${st.t.map((c,i)=>{const e=st.p.includes(c);return `<button class="tube${e?' empty':''}" data-a="p:${i}" aria-label="Fiole ${i+1}${e?', vide':''}"><span class="tl2" style="--c:${MIXC[c]}"></span></button>`}).join('')}</div></div>`},
+  act(st,a,x){const c=st.t[+a.slice(2)];if(st.p.includes(c))return null;if(c===fioNext(st,x.B,x.E)){st.p.push(c);return st.p.length===4?'solve':'render'}st.p=[];return 'strike'},
+  sol(st,x){const s={t:st.t,p:st.p.slice()};const out=[];while(s.p.length<4){const c=fioNext(s,x.B,x.E);out.push('p:'+st.t.indexOf(c));s.p.push(c)}return out},
+  manual:E=>P(`Un ballon de verre et quatre fioles : une rouge, une bleue, une jaune et une blanche, dans le désordre. Touchez une fiole pour la verser dans le ballon. Les quatre doivent être versées dans le bon ordre. Une erreur vide le ballon et remplit à nouveau les fioles : on recommence depuis le début.`)+
+   OL([`Regardez la couleur du ballon (vide au départ). Elle change à chaque fiole versée.`,`Trouvez sa ligne dans le tableau. S’il y a au moins un voyant <b>allumé</b> sur le boîtier, lisez la ligne de droite à gauche.`,`Versez la première fiole de la ligne qui n’a pas encore été versée.`])+
+   `<div class="scroll"><table class="t sm"><tr><th>Ballon</th><th colspan="4">Ordre de priorité →</th></tr>${FROWS.map(k=>`<tr><th>${k==='vide'?'vide':swc(k)}</th>${E.fioles[k].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`+
+   P(`Mélanges : rouge + bleu = violet, rouge + jaune = orange, bleu + jaune = vert, rouge + blanc = rose, bleu + blanc = ciel, jaune + blanc = crème. Avec trois couleurs, le ballon devient marron : il ne reste alors qu’une fiole.`),
+  look:'Un ballon de verre et quatre fioles colorées.'});
+
 /* ================== MODULES PARASITES ================== */
 reg('ventilation',{name:'Ventilation',needy:true,
   gen(R){return {on:false,cd:ri(R,25,45),t:0,q:'PURGER',seed:Math.floor(R()*1e9)}},
@@ -946,6 +1109,10 @@ function btnRule(c,l,B){
 const STRIPTXT={bleu:'dès qu’un 4 apparaît dans la minuterie en haut',blanc:'dès qu’un 1 apparaît dans la minuterie en haut',jaune:'dès qu’un 5 apparaît dans la minuterie en haut',rouge:'quand les deux chiffres des secondes sont identiques',vert:'quand les chiffres des secondes font 7 additionnés'};
 const DIRW={u:'haut',d:'bas',l:'gauche',r:'droite'};
 const HINT={
+ horloge:(st,x,t)=>{const d=x.E.horloge[st.s],tg=horTarget(st,x.B,x.E);return [`Note l’heure de départ, applique le décalage du symbole de la lucarne, puis 10 minutes par pile.`,`Départ : ${hhmm(st.h0*60+st.m0*5)}. Lucarne « ${st.s} » : ${d>0?'avance':'recule'} de ${durTxt(d)}. Piles : ${x.B.bat}.`,`Règle l’horloge sur ${hhmm(tg)}, puis ${horRing(tg)?'SONNER':'REMONTER'}.`][t]},
+ pavillons:(st,x,t)=>{const r=pavRef(st,x.B),a=pavAns(st,x.B,x.E);return [`Retrouve les trois pavillons du mât dans le tableau, de haut en bas, puis applique les règles dans l’ordre.`,r.dup?`Deux pavillons du mât sont identiques (${r.dup}) : c’est lui qu’il faut hisser.`:`Le mât porte ${st.f.join(', ')}. Pavillon de référence : celui du ${['haut','milieu','bas'][r.i]} (${st.f[r.i]}), sa réponse est ${a}.`,`Hisse le pavillon ${a} (${FLAG[a].d}), le ${NB[st.opts.indexOf(a)+1]} en partant de la gauche.`][t]},
+ vannes:(st,x,t)=>{const tg=vanTargets(x.B),k=vanSol(st,x.B,x.E);return [`Cibles : piles, ports, dernier chiffre du numéro de série. Attention, une vanne fait aussi bouger un autre manomètre.`,`Cibles : ${tg.join(', ')}. Les aiguilles sont sur ${st.v.join(', ')}.`,`Depuis là : vanne A ${k[0]} fois, B ${k[1]} fois, C ${k[2]} fois, puis PURGER.`][t]},
+ fioles:(st,x,t)=>{const c=fioNext(st,x.B,x.E),mix=mixOf(st.p);return [`Couleur du ballon, sa ligne dans le tableau, puis la première fiole pas encore versée.`,`Ballon ${mix}. Voyant allumé : ${yes(x.B.lit>0)}, donc la ligne se lit ${x.B.lit>0?'de droite à gauche':'de gauche à droite'}.`,`Verse la fiole ${c} (la ${st.t.indexOf(c)+1}${st.t.indexOf(c)?'e':'re'} en partant de la gauche).`][t]},
  verrou:(st,x,t)=>[`Le mot, ce sont les lettres entourées sur toutes ses bombes, dans l’ordre des missions. Regarde ton carnet d’enquête.`,`Il fait ${st.w.length} lettres et commence par ${st.w.slice(0,3)}.`,`Tape ${st.w}, puis ✓.`][t],
  fils:(st,x,t)=>{const k=filsRule(st.w,x.B);return [`Section « ${st.w.length} fils ». On applique la première règle vraie, dans l'ordre.`,`C'est la règle ${k} qui s'applique, toutes celles d'avant sont fausses.`,`Coupe le ${NB[st.ans+1]} fil en partant du haut (le ${st.w[st.ans]}).`][t]},
  poussoir:(st,x,t)=>{const k=btnRule(st.c,st.l,x.B);return [`Liste des règles du Poussoir : bouton ${st.c}, marqué ${st.l}. Première règle vraie.`,`C'est la règle ${k} : ${st.tap?'appui bref':'maintien'}.`,st.tap?`Appuie et relâche tout de suite.`:`Garde-le enfoncé. La bande va s'allumer en ${st.s} : relâche ${STRIPTXT[st.s]}.`][t]},
@@ -1276,22 +1443,23 @@ const MISSIONS={
 const MORDER=Object.values(ACTS).flatMap(a=>a.m);
 /* ---------- génération aléatoire (cahier des charges § 5.4) ---------- */
 const WORDS=['MANUELFALSIFIE','CARNETFALSIFIE','LEMANUELAMENTI','LECARNETAMENTI','MANUELTRAFIQUE','CARNETTRAFIQUE','REGLESTRUQUEES','REGLESFAUSSEES','LEMANUELFAUSSE','LECARNETFAUSSE','CONSIGNEFAUSSE','LEMANUELTEMENT','LECARNETTEMENT'];
-const T1=['fils','poussoir','glyphes','code','resistances','radar','memoire'],T2=['labyrinthe','cables','disjoncteurs','chiffre','calque','balises','homophones'],T3=['faisceau','cryptex','coffre'];
+const T1=['fils','poussoir','glyphes','code','resistances','radar','memoire'],T2=['labyrinthe','cables','disjoncteurs','chiffre','calque','balises','homophones','pavillons'],T3=['faisceau','cryptex','coffre','horloge'];
 const LINKT=['radar','code','coffre'];
 const tierOf=id=>T1.includes(id)?1:T2.includes(id)?2:3;
 const TPREF={1:{1:6,2:1,3:0},2:{1:1,2:4,3:1.5},3:{1:1,2:1,3:5}};
-const LOCAL={'Orléans':{radar:3,code:2},'Toulon':{balises:3,cables:2},'Paris':{cryptex:3,code:2},'Bordeaux':{coffre:3},'Alpes':{labyrinthe:3},'Pyrénées':{faisceau:3},'Corse':{ventilation:4}};
+const LOCAL={'Orléans':{radar:3,code:2},'Toulon':{pavillons:3,balises:3},'Paris':{cryptex:3,code:2},'Bordeaux':{coffre:3},'Alpes':{labyrinthe:3},'Pyrénées':{faisceau:3},'Corse':{ventilation:4}};
 const NCOUNT={1:[3,3,4,4],2:[4,4,5,5,5,6],3:[5,6,6,7]},NNEEDY={1:[0,0,1,1],2:[1,1,1,1,1,2],3:[1,2,2,2]},TPM={1:100,2:90,3:80};
 const CLVL={recrue:{l:'Recrue',d:-1,k:'R'},sapeur:{l:'Sapeur',d:0,k:'S'},artificier:{l:'Artificier',d:1,k:'A'}};
 const SEEDC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function wpick(R,items,wf){const w=items.map(wf);const t=w.reduce((a,b)=>a+b,0);let x=R()*t;for(let i=0;i<items.length;i++){x-=w[i];if(x<0)return items[i]}return items[items.length-1]}
 function planFor(seed,lvl){const R=rng(hsh('plan|'+seed)),d=(CLVL[lvl]||CLVL.sapeur).d;
-  const base=shuf(R,T1).slice(0,3);let prev=[];let cand=[...T1,...T2,...T3].filter(x=>!base.includes(x));const seen=base.slice();const P={word:pick(R,WORDS),ed:1+hsh('ed|'+seed)%9,base,m:{}};
+  const base=shuf(R,T1).slice(0,4);let prev=[];let cand=[...T1,...T2,...T3].filter(x=>!base.includes(x));const seen=base.slice();const P={word:pick(R,WORDS),ed:1+hsh('ed|'+seed)%9,base,m:{}};
   MORDER.forEach((id,k)=>{const M=MISSIONS[id],A=ACTS[M.act],j=A.m.indexOf(id),loc=LOCAL[M.reg]||{};
-    const feat=wpick(R,cand,x=>(k===0&&tierOf(x)>1?0:TPREF[M.act][tierOf(x)])*(loc[x]||1));cand=cand.filter(x=>x!==feat);
+    const feat=wpick(R,cand,x=>x==='horloge'?(M.act===3?1e9:0):x==='pavillons'?(M.reg==='Toulon'?1e9:M.act===1?0:TPREF[M.act][2]):(k===0&&tierOf(x)>1?0:TPREF[M.act][tierOf(x)])*(loc[x]||1));cand=cand.filter(x=>x!==feat);
     const n=Math.max(3,Math.min(8,(NCOUNT[M.act][j]||5)+d));const pool=seen.slice(),others=[];
     while(others.length<n-1&&pool.length){const x=wpick(R,pool,y=>(loc[y]||1)*(prev.includes(y)?.35:1));others.push(x);pool.splice(pool.indexOf(x),1)}
     if(M.link&&![feat,...others].some(x=>LINKT.includes(x))){const t=LINKT.filter(x=>seen.includes(x));if(t.length&&others.length)others[others.length-1]=pick(R,t)}
+    if(M.act===3&&seen.includes('horloge')&&feat!=='horloge'&&!others.includes('horloge')&&others.length)others[0]='horloge';
     seen.push(feat);prev=[feat,...others];const nn=Math.max(0,Math.min(2,(NNEEDY[M.act][j]??1)+d));const np=ORDER.filter(x=>MOD[x].needy),needy=[];
     if(M.needyForce)needy.push(M.needyForce);
     while(needy.length<Math.max(nn,M.needyForce?1:0)){const x=wpick(R,np.filter(y=>!needy.includes(y)),y=>loc[y]||1);needy.push(x)}
@@ -1859,7 +2027,7 @@ let PREF=Object.assign({lvl:'recrue',ed:1,sound:true,custom:{n:6,min:6,needy:1,m
 const savePref=()=>store('sd_prefs',PREF);
 let G=null,LOOP=null,HOLD=null,LIVE={},MANUAL_OPEN=false;
 const app=$('#app');
-const SOLV=()=>ORDER.filter(id=>!MOD[id].needy&&!MOD[id].secret),NEEDY=()=>ORDER.filter(id=>MOD[id].needy);
+const SOLV=c=>ORDER.filter(id=>!MOD[id].needy&&!MOD[id].secret&&((c===undefined?!!(G&&G.camp):c)?!MOD[id].free:!MOD[id].camp)),NEEDY=()=>ORDER.filter(id=>MOD[id].needy);
 const fmtU=s=>{s=Math.max(0,Math.floor(s));return pad(Math.floor(s/60)%100)+':'+pad(s%60)};
 const noChrono=()=>G&&(G.practice||G.cfg.chrono==='none');
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
@@ -1872,10 +2040,10 @@ function newGame(opt){
   let ids,needy,time,max;
   const solo=CM?true:opt.mp?false:PREF.mode==='solo';const cfg=opt.mp?{chrono:opt.mp.chr||'normal',slow:false,auto:false,err:'croix',hints:0,acc:opt.mp.chr==='normal'}:CM?(s=>({chrono:s.chrono,slow:s.slow,auto:s.auto,err:s.err||(CAMP.err==='mission'?'croix':CAMP.err),hints:s.hints,acc:s.acc}))(STRESS[CAMP.stress||'zen']):opt.practice?{chrono:'none',slow:false,auto:true,err:'croix',hints:3,acc:false}:solo?stressCfg():{chrono:'normal',slow:false,auto:false,err:'croix',hints:0,acc:true};
   if(CM){ids=CP.mods.slice();needy=CP.needy.slice();time=CP.time;max=3}
-  else if(opt.mp){ids=shuf(R,SOLV()).slice(0,opt.mp.n||3);needy=[];time=100*(opt.mp.n||3);max=3}
+  else if(opt.mp){ids=shuf(R,SOLV(false)).slice(0,opt.mp.n||3);needy=[];time=100*(opt.mp.n||3);max=3}
   else if(opt.practice){ids=[opt.practice];needy=[];time=5999;max=99}
   else{const L=opt.lvl==='perso'?{n:[PREF.custom.n,PREF.custom.n],time:PREF.custom.min*60,needy:PREF.custom.needy,max:PREF.custom.max}:LV[opt.lvl];
-    ids=shuf(R,SOLV()).slice(0,ri(R,L.n[0],L.n[1]));needy=shuf(R,NEEDY()).slice(0,L.needy);time=L.time;max=L.max}
+    ids=shuf(R,SOLV(false)).slice(0,ri(R,L.n[0],L.n[1]));needy=shuf(R,NEEDY()).slice(0,L.needy);time=L.time;max=L.max}
   const mods=(CM?[CP.feat].concat(shuf(R,ids.filter(x=>x!==CP.feat))):shuf(R,ids)).concat(needy).map(id=>({id,st:MOD[id].gen(R,B,E),done:false}));
   if(!opt.practice){if(cfg.chrono==='genereux')time=Math.round(time*1.5);if(cfg.chrono==='none')time=5999;if(cfg.err==='filet')max=1;if(cfg.err==='vies')max=99}
   ENG=!!(CM&&CAMP.metier==='ingenieur');
@@ -1935,7 +2103,7 @@ function showHome(){
     </div>
     <p class="note">Chaque édition mélange les tableaux du carnet (symboles, labyrinthes, fréquences…). Quand vous connaissez une édition par cœur, changez-en.</p>
     <div class="btns" style="margin-top:12px"><button class="btn main" id="go">Armer la bombe</button><button class="btn" id="man">Ouvrir le carnet</button></div>
-    <div class="field" style="margin-top:16px"><label for="pr">Entraînement sur un module (sans chrono)</label><div class="row"><select id="pr" style="flex:1 1 180px">${ORDER.filter(id=>!MOD[id].secret).filter(id=>!MOD[id].needy).map(id=>`<option value="${id}">${MOD[id].name}</option>`).join('')}</select><button class="btn" id="prGo">S'entraîner</button></div></div>
+    <div class="field" style="margin-top:16px"><label for="pr">Entraînement sur un module (sans chrono)</label><div class="row"><select id="pr" style="flex:1 1 180px">${ORDER.filter(id=>!MOD[id].secret&&!MOD[id].camp).filter(id=>!MOD[id].needy).map(id=>`<option value="${id}">${MOD[id].name}</option>`).join('')}</select><button class="btn" id="prGo">S'entraîner</button></div></div>
    </div></section>`;
   app.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{PREF.lvl=b.dataset.lvl;savePref();showHome()});
   if($('#camp'))$('#camp').onclick=()=>{ac();campHome()};$('#mpGo').onclick=()=>{ac();mpHome()};
