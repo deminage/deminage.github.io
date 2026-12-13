@@ -403,8 +403,8 @@ h1,h2,h3{font-family:var(--f-st);font-weight:900;letter-spacing:.02em;text-trans
 .vg small{font-family:var(--f-mo);font-size:11px;color:var(--dim)}
 .mano{width:80px;height:80px}
 .mrim{fill:#2b2f2a;stroke:#0b0d0b;stroke-width:2}.mdial{fill:#f1eee2}
-.mtk{stroke:#2a2a24;stroke-width:1.2}.mnum{font-family:var(--f-mo);font-size:6.5px;font-weight:600;fill:#2a2a24;text-anchor:middle}
-.mneedle{stroke:#c0281c;stroke-width:2;stroke-linecap:round;transition:transform .2s}.mpin{fill:#2a2a24}
+.mtk{stroke:#2a2a24;stroke-width:1.2}.mnum{font-family:var(--f-mo);font-size:7px;font-weight:600;fill:#2a2a24;text-anchor:middle}
+.mneedle{stroke:#c0281c;fill:#c0281c;stroke-width:2;stroke-linecap:round}.mpin{fill:#2a2a24}
 .valve{width:48px;height:48px;border-radius:50%;border:4px solid #5a1611;background:radial-gradient(circle,#b53a2b 0 30%,#7a2016 31% 100%);box-shadow:0 3px 0 #090b09;display:grid;place-items:center;padding:0}
 .valve b{font-family:var(--f-st);font-size:18px;color:#ffe9e4}
 .valve:active{transform:rotate(40deg) translateY(1px);box-shadow:none}
@@ -979,7 +979,7 @@ function vanSol(st,B,E){const {p,s}=E.vannes,t=vanTargets(B),k=[0,0,0],m8=v=>((v
 reg('vannes',{name:'Vannes',free:true,
   ed(R){return {p:shuf(R,[0,1,2]),s:[R()<.5?1:-1,R()<.5?1:-1]}},
   gen(R,B){const t=vanTargets(B);let v;do{v=[ri(R,0,7),ri(R,0,7),ri(R,0,7)]}while(v.filter((x,i)=>x===t[i]).length>1);return {v}},
-  view(st){return `<div class="van"><div class="vrow">${st.v.map((x,i)=>`<div class="vg"><svg viewBox="-30 -30 60 60" class="mano" role="img" aria-label="Manomètre ${i+1} sur ${x}"><circle r="28" class="mrim"/><circle r="24" class="mdial"/>${[...Array(8).keys()].map(k=>{const a=k*Math.PI/4;return `<line x1="${(18*Math.sin(a)).toFixed(1)}" y1="${(-18*Math.cos(a)).toFixed(1)}" x2="${(22*Math.sin(a)).toFixed(1)}" y2="${(-22*Math.cos(a)).toFixed(1)}" class="mtk"/><text x="${(12.5*Math.sin(a)).toFixed(1)}" y="${(-12.5*Math.cos(a)+2.6).toFixed(1)}" class="mnum">${k}</text>`}).join('')}<line y1="3" y2="-21" transform="rotate(${x*45})" class="mneedle"/><circle r="2.6" class="mpin"/></svg><small>${i+1}</small><button class="valve" data-a="v:${i}" aria-label="Tourner la vanne ${VL[i]}"><b>${VL[i]}</b></button></div>`).join('')}</div><button class="tx" data-a="purge">PURGER</button></div>`},
+  view(st){return `<div class="van"><div class="vrow">${st.v.map((x,i)=>`<div class="vg"><svg viewBox="-30 -30 60 60" class="mano" role="img" aria-label="Manomètre ${i+1} sur ${x}"><circle r="28" class="mrim"/><circle r="24" class="mdial"/>${[...Array(8).keys()].map(k=>{const a=k*Math.PI/4;return `<line x1="${(21*Math.sin(a)).toFixed(1)}" y1="${(-21*Math.cos(a)).toFixed(1)}" x2="${(23.5*Math.sin(a)).toFixed(1)}" y2="${(-23.5*Math.cos(a)).toFixed(1)}" class="mtk"/><text x="${(17*Math.sin(a)).toFixed(1)}" y="${(-17*Math.cos(a)+2.5).toFixed(1)}" class="mnum">${k}</text>`}).join('')}<g transform="rotate(${x*45})" class="mneedle"><line y1="3" y2="-7"/><polygon points="-2.2,-6.5 2.2,-6.5 0,-10.5"/></g><circle r="2.6" class="mpin"/></svg><small>${i+1}</small><button class="valve" data-a="v:${i}" aria-label="Tourner la vanne ${VL[i]}"><b>${VL[i]}</b></button></div>`).join('')}</div><button class="tx" data-a="purge">PURGER</button></div>`},
   act(st,a,x){if(a==='purge'){const t=vanTargets(x.B);return st.v.every((v,i)=>v===t[i])?'solve':'strike'}const i=+a.slice(2);const fx=vanFx(i,x.E);st.v=st.v.map((v,j)=>(v+fx[j]+8)%8);return 'render'},
   sol(st,x){const k=vanSol(st,x.B,x.E);const out=[];k.forEach((n,i)=>{for(let j=0;j<n;j++)out.push('v:'+i)});out.push('purge');return out},
   manual:E=>{const {p,s}=E.vannes;const eff=i=>{const fx=vanFx(i,E);const o=[0,1,2].filter(j=>j!==i&&fx[j]);return `Vanne ${VL[i]} : le manomètre ${i+1} avance d’un cran`+(o.length?`, et le manomètre ${o[0]+1} <b>${fx[o[0]]>0?'avance':'recule'}</b> d’un cran.`:`. Elle ne touche à rien d’autre.`)};
